@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b1a0f">
+<title>Quiet Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%236a4126%27/%3E%3Crect x=%277%27 y=%276%27 width=%2718%27 height=%2716%27 rx=%272%27 fill=%27%23f6a45c%27/%3E%3Cpath d=%27M16 6v16M7 14h18%27 stroke=%27%23f3ead2%27 stroke-width=%272%27/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="room">
+  <div id="wall">
+    <div id="window" aria-label="Window. Tap to change the light.">
+      <div class="sky"></div>
+      <div class="stars"></div>
+      <div class="sun"></div>
+      <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+      <svg class="skyline" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 120V78l14-6 8 4 10-14 9 12 12-5 6-18 8 16 14-3 9 10 11-22 10 20 12-8 8 6 13-16 9 14 11-4 9-24 8 22 12 4 10-12 9 10 14-18 10 16 12-4 9 8 12-20 9 18 12-6 10 4 8-14 10 12V120Z" fill="var(--sil)"/>
+        <path d="M0 120V96l20-4 6-10 6 10 24-3 7-16 7 16 28 2 8-12 8 12 22-3 6-9 6 9 26 3 8-14 8 14 24-4 7-8 7 8 22 2 6-11 6 11 22-3 8-7 8 7 24 4V120Z" fill="var(--sil2)"/>
+        <g fill="var(--lamp)" class="lamps"><rect x="63" y="91" width="2" height="3"/><rect x="128" y="94" width="2" height="3"/><rect x="214" y="92" width="2" height="3"/><rect x="298" y="95" width="2" height="3"/><rect x="351" y="93" width="2" height="3"/></g>
+      </svg>
+      <canvas class="motes" aria-hidden="true"></canvas>
+      <div class="glass"></div>
+      <i class="bar bar-v"></i><i class="bar bar-h"></i>
+    </div>
+    <div id="sill">
+      <svg id="cat" viewBox="0 0 120 80" aria-label="A cat sitting on the windowsill">
+        <defs>
+          <linearGradient id="rim" x1="0" x2="1"><stop offset="0" stop-color="#ffb35a" stop-opacity=".9"/><stop offset=".5" stop-color="#ffb35a" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path class="tail" d="M92 66c14 2 24-4 22-18-1-7-8-10-10-5" fill="none" stroke="#2a1d18" stroke-width="7" stroke-linecap="round"/>
+        <path d="M24 70c-4-22 6-40 32-42 26-2 44 12 42 40l-4 10H28z" fill="#f4e7d3"/>
+        <path d="M60 30c22 2 36 14 38 38l-6 10-16 0c6-14 4-34-16-48z" fill="#2a1d18"/>
+        <path d="M30 60c2-12 8-22 18-27-8 10-10 20-6 34z" fill="#c9742e" opacity=".85"/>
+        <circle cx="44" cy="30" r="17" fill="#f4e7d3"/>
+        <path d="M29 22l2-17 14 11zM59 22l-2-17-14 11z" fill="#f4e7d3"/>
+        <path d="M31 14l-1-8 6 5zM57 14l1-8-6 5z" fill="#e9a99a"/>
+        <path d="M36 24c4-8 14-10 20-4-2 8-12 10-20 4z" fill="#2a1d18"/>
+        <circle cx="39" cy="31" r="2" fill="#26301a"/><circle cx="50" cy="31" r="2" fill="#26301a"/>
+        <path d="M44.5 35l-2 2h4z" fill="#d98c86"/>
+      </svg>
+    </div>
+    <div id="patches" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
+  </div>
+  <div id="deskTop"><p id="hint">tap something below to pull it out</p></div>
+  <div id="shade" aria-hidden="true"></div>
+  <div id="rays" aria-hidden="true"><i class="bloom"></i><i class="ray" style="--o:.02;--w:.2;--d:-2s"></i><i class="ray" style="--o:.2;--w:.1;--d:-6s"></i><i class="ray" style="--o:.38;--w:.24;--d:-9s"></i><i class="ray" style="--o:.62;--w:.12;--d:-4s"></i><i class="ray" style="--o:.78;--w:.2;--d:-11s"></i><i class="deskpatch"></i><canvas class="roommotes"></canvas></div>
+</div>
+
+<div id="windows" class="narrow"></div>
+<button id="chev" type="button" aria-label="Tuck this away" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></button>
+<nav id="tabs" aria-label="Your things" hidden>
+  <span id="saveState" role="status" aria-live="polite"></span>
+  <div id="tabList"></div>
+</nav>
+
+<div id="auth" hidden></div>
+<div id="lock" hidden></div>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
